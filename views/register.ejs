@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <title>Register</title>
+</head>
+<body>
+<div class="container">
+    <h1>Register</h1>
+    <% if (message) { %>
+        <p style="color: red;"><%= message %></p>
+    <% } %>
+    <form action="/register/step1" method="POST">
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Enter your email"
+                   required maxlength="32"
+                   pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                   value="<%= prefill && prefill.email ? prefill.email : '' %>">
+        </div>
+        <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="firstName"
+                   placeholder="Enter your first name"
+                   required minlength="3" maxlength="32"
+                   pattern="[a-zA-Z]+"
+                   value="<%= prefill && prefill.firstName ? prefill.firstName : '' %>"
+                   title="First name must contain letters only (3-32 characters).">
+        </div>
+        <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="lastName"
+                   placeholder="Enter your last name"
+                   required minlength="3" maxlength="32"
+                   pattern="[a-zA-Z]+"
+                   value="<%= prefill && prefill.lastName ? prefill.lastName : '' %>"
+                   title="Last name must contain letters only (3-32 characters).">
+        </div>
+        <button type="submit">Next</button> <!-- ✅ Moves to the password page -->
+    </form>
+    <p>Already have an account? <a href="/">Log in here</a>.</p>
+</div>
+</body>
+</html>
